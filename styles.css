@@ -1,0 +1,473 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+
+/* =========================================================
+   resets
+   ========================================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --light-gray: #c8d7d9;
+  --lemon: #ddf472;
+  --dark-gray: #383335;
+  --black: #12141d;
+  --white: #ffffff;
+
+  font-size: 10px;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a:link,
+a:visited {
+  text-decoration: none;
+}
+
+/* =========================================================
+   typography
+   ========================================================= */
+
+/* font families and weights */
+.inter-400 {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+.inter-500 {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+}
+.inter-600 {
+  font-family: "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+}
+
+.jakarta-400 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+.jakarta-700 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+}
+.jakarta-800 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+}
+
+/* font sizes */
+.text-sm {
+  font-size: 14px;
+}
+.text-base {
+  font-size: 16px;
+}
+.text-lg {
+  font-size: 18px;
+}
+.text-xl {
+  font-size: 42px;
+}
+.text-2xl {
+  font-size: 80px;
+}
+
+.italic {
+  font-style: italic;
+}
+
+/* =========================================================
+   global utilities
+   ========================================================= */
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.left,
+.right {
+  width: 40%;
+}
+
+/* Buttons */
+.btn {
+  color: black;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.btn:hover {
+  /* scale: 110%; */
+  font-weight: 700;
+  transition: all 0.3s ease-in-out 0.2s;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: currentColor;
+
+  transition: width 0.3s ease-in-out 0.2s;
+}
+
+.btn:hover::after {
+  width: 85%;
+  transition: width 0.3s ease-in-out 0.1s;
+}
+
+.cta-btn {
+  background-color: var(--black);
+  padding: 12px 24px;
+  color: white;
+  border-radius: 10px;
+}
+.cta-btn:hover {
+  background-color: var(--lemon);
+  color: var(--black);
+  box-shadow: slategrey 2px 2px 2px 2px;
+  scale: 103%;
+  transition: all 0.3s ease-in-out 0.1s;
+}
+
+/* small divider */
+.divider {
+  background-color: gray;
+  width: 30px;
+  /* height: 80%; */
+}
+
+/* =========================================================
+   section background
+   ========================================================= */
+
+.nav-section,
+.hero-section {
+  background-color: var(--light-gray);
+}
+
+.features-section {
+  background-color: var(--black);
+}
+
+.content-one-section {
+  background-color: #f6f9fc;
+}
+
+.content-two-section {
+  background-color: var(--white);
+}
+
+.facts-section {
+  background-color: var(--lemon);
+}
+
+.cta-section {
+  background-color: var(--white);
+}
+
+.footer-section {
+  background-color: #f6f9fc;
+}
+
+/* =========================================================
+   layout, flex containers
+   ========================================================= */
+
+.nav-container,
+.hero-container,
+.features-container,
+.content-one-container,
+.content-two-container,
+.facts-container,
+.cta-container,
+.footer-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-container {
+  justify-content: space-around;
+}
+
+.facts-container,
+.footer-container {
+  flex-direction: column;
+}
+
+/* =========================================================
+   components, section specific
+   ========================================================= */
+
+/* --- nav --- */
+.nav-container {
+  padding: 10px 0;
+}
+
+/* --- hero --- */
+.hero-container .left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.hero-container .left h1 {
+  font-size: 80px;
+}
+
+.hero-container .left div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-container .left div div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* --- features --- */
+.features-container {
+  width: 100%;
+  color: white;
+  padding: 50px 0;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.feature {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 45px 0;
+  width: 30%;
+}
+
+/* .features-icon {
+  width: 40px;
+  height: 40px;
+} */
+
+/* --- content-sections --- */
+.content-one-container .right,
+.content-two-container .left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.content-two-container .left div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.content-two-container .left div div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.content-two-container .left div div img {
+  border-radius: 50%;
+}
+
+.content-two-container .left div div div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+/* --- facts-section --- */
+.facts-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 50px;
+}
+
+.facts-container h1 {
+  align-self: center;
+}
+
+.facts-container div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 100px;
+}
+
+.facts-container div div {
+  width: 30%;
+}
+
+.facts-container div div p {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.cta-container .left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.cta-container .left div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.cta-container .right {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.cta-container .right div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  width: 45%;
+
+  /* border: 1px solid var(--light-gray);
+  border-radius: 20px;
+  padding: 30px 15px; */
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 80px;
+}
+
+.footer-top-container,
+.footer-bottom-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.footer-bottom-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+}
+
+.footer-top-container .right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.footer-top-container .right div {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.footer-bottom-container .left {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 50px;
+
+  width: 40%;
+}
+
+.footer-bottom-container .right {
+  width: 40%;
+}
+
+/* =========================================================
+   padding for sections
+   ========================================================= */
+
+.hero-container {
+  padding: 100px 0;
+}
+
+.nav-container {
+  padding: 10px 0;
+}
+.content-one-container {
+  padding: 135px 0;
+}
+.content-two-container {
+  padding: 100px 0;
+}
+.facts-container {
+  padding: 100px 0;
+}
+.cta-container {
+  padding: 100px 0;
+}
+.footer-container {
+  padding: 100px 0;
+}
